@@ -41,7 +41,7 @@ def halo(nama: str):
     return {"pesan": f"Halo, {nama}!"}
 
 class MatkulIn(BaseModel):
-    kode: str = Field(pattern= r"^IF\d{2}- \d{5}$")
+    kode: str = Field(pattern= r"^IF\d{2}-\d{5}$")
     nama: str = Field(min_length=3)
     sks: int = Field(ge=1, le=6)
 
@@ -63,9 +63,17 @@ def tambah_matkul(m: MatkulIn):
 def ubah_matkul(kode: str, m: MatkulIn):
     for item in DATA:
         if item["kode"] == kode:
-            item["nama"] == m.nama
+            item["nama"] = m.nama
             item["sks"] = m.sks
             return item
+    raise HTTPException(status_code=404, detail="Mata Kuliah tidak ditemukan")
+
+@app.delete("/matkul/{kode}", status_code = 204)
+def hapus_matkul(kode: str):
+    for item in DATA:
+        if item["kode"] == kode:
+            DATA.remove(item)
+            return None
     raise HTTPException(status_code=404, detail="Mata Kuliah tidak ditemukan")
 
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
