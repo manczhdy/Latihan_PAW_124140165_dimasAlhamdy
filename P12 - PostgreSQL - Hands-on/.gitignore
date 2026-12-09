@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Virtual environment (sesuaikan nama folder venv Anda)
+.venv/
+venv/
+
+# Rahasia: berisi DATABASE_URL + password database
+.env
