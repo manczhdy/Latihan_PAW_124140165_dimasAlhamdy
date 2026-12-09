@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import KartuMatkul from "../components/KartuMatkul";
+import FormTambah from "../components/FormTambah";
 
 const BATAS_SKS = 20 + 6;
 
@@ -44,6 +45,7 @@ export default function Beranda() {
       {matkul.map((m) => (
         <KartuMatkul key={m.kode} kode={m.kode} nama={m.nama} sks={m.sks} />
       ))}
+      <FormTambah onBerhasil={ambil} /> 
     </main>
   );
 }
