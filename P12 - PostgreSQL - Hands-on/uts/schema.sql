@@ -1,0 +1,13 @@
+CREATE TABLE kategori (
+  id SERIAL PRIMARY KEY,
+  nama VARCHAR(50) UNIQUE NOT NULL
+);
+
+CREATE TABLE item (
+  id SERIAL PRIMARY KEY,
+  judul VARCHAR(100) NOT NULL,
+  kategori_id INT NOT NULL REFERENCES kategori(id) ON DELETE CASCADE,
+  kabupaten VARCHAR(50) NOT NULL,
+  harga_tiket VARCHAR(50) NOT NULL,
+  jam_buka VARCHAR(100) NOT NULL
+);
