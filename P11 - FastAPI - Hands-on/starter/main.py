@@ -74,7 +74,4 @@ def hapus_matkul(kode: str):
         if item["kode"] == kode:
             DATA.remove(item)
             return None
-    raise HTTPException(status_code=404, detail="Mata Kuliah tidak ditemukan")
-
-# TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
-        
+    raise HTTPException(status_code=404, detail="Mata Kuliah tidak ditemukan")        
