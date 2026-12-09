@@ -49,7 +49,17 @@ class MatkulOut(BaseModel):
     kode:str
     nama:str
     sks: int
-# TODO 3: model MatkulIn dan POST /matkul (201, 409 bila kode sudah ada)
+
+@app.post("/matkul", status_code = 201)
+def tambah_matkul(m: MatkulIn):
+    for item in DATA:
+        if item["kode"] == m.kode:
+            raise HTTPException(status_code=409, detail="kode sudah ada")
+    baru = m.model_dump()
+    DATA.append(baru)
+    return baru
+
+    
 # TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
         
