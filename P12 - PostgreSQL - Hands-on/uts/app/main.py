@@ -34,6 +34,17 @@ class ItemOut(BaseModel):
     jam_buka: str
 
 
+class KategoriOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    nama: str
+
+
+@app.get("/kategori", response_model=list[KategoriOut])
+def daftar_kategori(db: Session = Depends(get_db)):
+    return db.execute(select(Kategori)).scalars().all()
+
+
 @app.get("/item", response_model=list[ItemOut])
 def daftar_item(db: Session = Depends(get_db)):
     return db.execute(select(Item)).scalars().all()
